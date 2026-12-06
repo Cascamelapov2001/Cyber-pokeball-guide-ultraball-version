@@ -124,6 +124,8 @@
     max-height: 90%;
     object-fit: contain;
     border-radius: 8px;
+    touch-action: none;
+    cursor: grab;
 }
 
 .close-viewer {
@@ -260,14 +262,98 @@
 </footer>
 
 <script>
+let zoom = 1;
+let posX = 0;
+let posY = 0;
+let pointers = new Map();
+let startDistance = 0;
+let startZoom = 1;
+let lastX = 0;
+let lastY = 0;
+
+const viewer = document.getElementById("imageViewer");
+const expanded = document.getElementById("expandedImage");
+
+function updateZoom() {
+    expanded.style.transform =
+        `translate(${posX}px, ${posY}px) scale(${zoom})`;
+}
+
+function resetZoom() {
+    zoom = 1;
+    posX = 0;
+    posY = 0;
+    updateZoom();
+}
+
 function openImage(src) {
-    document.getElementById("expandedImage").src = src;
-    document.getElementById("imageViewer").style.display = "flex";
+    expanded.src = src;
+    resetZoom();
+    viewer.style.display = "flex";
 }
 
 function closeImage() {
-    document.getElementById("imageViewer").style.display = "none";
+    viewer.style.display = "none";
+    pointers.clear();
+    resetZoom();
 }
+
+expanded.addEventListener("click", e => {
+    e.stopPropagation();
+});
+
+expanded.addEventListener("wheel", e => {
+    e.preventDefault();
+    zoom = Math.min(5, Math.max(1, zoom + (e.deltaY < 0 ? 0.2 : -0.2)));
+    updateZoom();
+}, { passive: false });
+
+expanded.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    expanded.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointers.size === 1) {
+        lastX = e.clientX;
+        lastY = e.clientY;
+    }
+
+    if (pointers.size === 2) {
+        const p = [...pointers.values()];
+        startDistance = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y);
+        startZoom = zoom;
+    }
+});
+
+expanded.addEventListener("pointermove", e => {
+    if (!pointers.has(e.pointerId)) return;
+
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+    if (pointers.size === 1 && zoom > 1) {
+        posX += e.clientX - lastX;
+        posY += e.clientY - lastY;
+        updateZoom();
+    }
+
+    if (pointers.size === 2) {
+        const p = [...pointers.values()];
+        const distance = Math.hypot(p[0].x-p[1].x, p[0].y-p[1].y);
+        zoom = Math.min(5, Math.max(1, startZoom * distance / startDistance));
+        updateZoom();
+    }
+
+    lastX = e.clientX;
+    lastY = e.clientY;
+});
+
+function removePointer(e) {
+    pointers.delete(e.pointerId);
+}
+
+expanded.addEventListener("pointerup", removePointer);
+expanded.addEventListener("pointercancel", removePointer);
+expanded.addEventListener("lostpointercapture", removePointer);
 </script>
 
 </body>
