@@ -105,6 +105,37 @@
     border: 1px solid #444;
     display: block;
 }
+    .image-viewer {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.95);
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.image-viewer img {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.close-viewer {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: white;
+    font-size: 45px;
+    font-weight: bold;
+    cursor: pointer;
+}
+    
 </style>
 
 </head> <body> <header> <h1>Cyber Pokeball Guide - Ultra Ball Version</h1> <p>Gameplay Guide &amp; Pokémon Reference</p> </header> <nav> <a href="#about">About</a> <a href="#guides">Guides</a> <a href="#research">Research</a> <a href="#images">Images</a> </nav> <main>
@@ -206,16 +237,38 @@
         Images and visual references for the Cyber Pokeball Ultra Ball version.
     </p>
     <div class="image-gallery">
-        <img src="images/eng%202.jpeg" alt="English image 2">
-        <img src="images/engl%201.jpeg" alt="English image 1">
-        <img src="images/esp%201.jpeg" alt="Spanish image 1">
-        <img src="images/esp%202.jpeg" alt="Spanish image 2">
-        <img src="images/tipo%201.jpeg" alt="Type image 1">
-        <img src="images/tipo%202.jpeg" alt="Type image 2">
+<img src="images/eng%202.jpeg" alt="English image 2" onclick="openImage(this.src)">
+<img src="images/engl%201.jpeg" alt="English image 1" onclick="openImage(this.src)">
+<img src="images/esp%201.jpeg" alt="Spanish image 1" onclick="openImage(this.src)">
+<img src="images/esp%202.jpeg" alt="Spanish image 2" onclick="openImage(this.src)">
+<img src="images/tipo%201.jpeg" alt="Type image 1" onclick="openImage(this.src)">
+<img src="images/tipo%202.jpeg" alt="Type image 2" onclick="openImage(this.src)">
     </div>
 </section>
 </main> 
+    <div id="imageViewer" class="image-viewer" onclick="closeImage()">
+    <span class="close-viewer">&times;</span>
+    <img id="expandedImage" src="" alt="Expanded image">
+</div>
     <div class="author">
     Created by Cascamelapov2001
 </div>
-<footer> <p>Cyber Poké Ball Ultra Ball Gameplay Guide</p> <p>Independent fan-made documentation project.</p> </footer> </body> </html>
+
+<footer>
+    <p>Cyber Poké Ball Ultra Ball Gameplay Guide</p>
+    <p>Independent fan-made documentation project.</p>
+</footer>
+
+<script>
+function openImage(src) {
+    document.getElementById("expandedImage").src = src;
+    document.getElementById("imageViewer").style.display = "flex";
+}
+
+function closeImage() {
+    document.getElementById("imageViewer").style.display = "none";
+}
+</script>
+
+</body>
+</html>
