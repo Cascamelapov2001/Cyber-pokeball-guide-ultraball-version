@@ -4,9 +4,160 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cyber Pokeball Guide - Media Hub</title>
+
+<title>Cyber Pokeball Guide - Media Hub</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    background: #f0f1f3;
+    color: #202124;
+    line-height: 1.6;
+}
+
+header {
+    background: linear-gradient(145deg, #080808, #303238);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+    border-radius: 14px;
+    border-bottom: 5px solid #e8c94b;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 36px;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #dedede;
+}
+
+nav {
+    background: #17191d;
+    padding: 16px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 35px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #e8c94b;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    margin: 30px 0;
+    border-radius: 12px;
+    border: 1px solid #dedfe2;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    scroll-margin-top: 20px;
+}
+
+section h2 {
+    color: #17191d;
+    border-bottom: 3px solid #e8c94b;
+    padding-bottom: 12px;
+}
+
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.media-grid > div {
+    background: #f7f7f8;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.media-grid > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.12);
+}
+
+.media-grid img {
+    width: 100%;
+    height: 190px;
+    object-fit: contain;
+    border-radius: 7px;
+    background: white;
+}
+
+.media-grid video {
+    width: 100%;
+    max-width: 100%;
+    border-radius: 7px;
+    background: black;
+}
+
+.media-grid p {
+    font-weight: bold;
+    font-size: 14px;
+    color: #292b30;
+}
+
+footer {
+    background: #17191d;
+    color: #dedede;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    border-radius: 10px;
+    border-top: 4px solid #e8c94b;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    .media-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .media-grid img {
+        height: 130px;
+    }
+}
+</style>
 </head>
 <body>
+
+
 
 <header>
     <h1>Cyber Pokeball Media Hub</h1>
