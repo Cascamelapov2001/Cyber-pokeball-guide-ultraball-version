@@ -153,6 +153,59 @@ footer {
         height: 130px;
     }
 }
+
+/* PHOTO LIGHTBOX */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.94);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    color: white;
+    font-size: 40px;
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.media-grid img {
+    cursor: zoom-in;
+}
+
+@media (max-width: 600px) {
+    .lightbox {
+        padding: 10px;
+    }
+
+    .lightbox img {
+        max-width: 100%;
+        max-height: 85vh;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -433,11 +486,46 @@ footer {
 </section>
 
 
+    
+<div id="lightbox" class="lightbox">
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <img id="lightbox-image" src="" alt="Enlarged image">
+</div>
+
 </main>
 
 <footer>
     Cyber Pokeball Guide - Ultra Ball Version
 </footer>
+
+    
+<script>
+document.querySelectorAll('.media-grid img').forEach(function(img) {
+    img.addEventListener('click', function() {
+        document.getElementById('lightbox-image').src = this.src;
+        document.getElementById('lightbox').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    });
+});
+
+function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.getElementById('lightbox-image').src = '';
+    document.body.style.overflow = '';
+}
+
+document.getElementById('lightbox').addEventListener('click', function(event) {
+    if (event.target === this) {
+        closeLightbox();
+    }
+});
+
+document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+        closeLightbox();
+    }
+});
+</script>
 
 </body>
 </html>
